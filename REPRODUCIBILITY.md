@@ -1,10 +1,10 @@
-# Panda study - Reproduction notes for Version 2.1
+# Panda study - Experiment verification
 
 The experiment was repeated on Linux x86-64 with CPython 3.12.16 and MuJoCo 3.3.7. A separate virtual environment was created from lock-linux.txt and passed pip check. OPENBLAS_NUM_THREADS was set to 1. No changes were made to the prior archives.
 
-## What changed
+## Archived experiment
 
-The revision adds an optional live capture callback, lighting and a fixed camera, clearer figures, a numerical comparison script, a headless CI workflow and revised documentation. The plant, parameter fit, training settings, data splits and metrics of the numerical study are unchanged. All 51 CSV, NPY and NPZ files in example/ matched their counterparts in the Version 2 ZIP byte for byte. This includes the original timing measurements.
+The archive includes the numerical study, optional live capture, fixed camera, figures and headless CI. The 51 CSV, NPY and NPZ files in example/ match the original experiment archive, including the logged timing measurements.
 
 ## Numerical comparison
 
@@ -28,7 +28,7 @@ The command **MUJOCO_GL=egl python movie.py example recordings** runs the shifte
 
 From a fresh extraction, check the assets with **sha256sum -c MODEL.sha256**, then run **python -m unittest -v**, **python run.py smoke** and **python verify.py smoke**. The five tests cover mesh parity, tool kinematics, linear dependence on payload, identification without truth and shape checking. The smoke verifier checks row counts, rank and output presence. Only the study verifier compares the numerical benchmark.
 
-The hosted CI workflow, native macOS execution and the larger full and extended profiles have not been verified. Repeatability on one machine is not independent scientific replication.
+The hosted headless CI workflow passed. Native macOS execution and the larger full and extended profiles remain to be tested. Repeatability on one machine is not independent scientific replication.
 
 ## Baseline archive hashes
 

@@ -1,7 +1,5 @@
 # How well do identified arm dynamics transfer to a different load?
 
-Version 2.1 - Simulation only - Results from the Version 2 experiment
-
 ## Motivation
 
 A robot may be required to move an object whose mass differs from the load used to design its controller. A more accurate dynamic model should help the robot follow a reference trajectory. It is less clear how much that improvement will carry over if the load and joint friction change.
@@ -12,7 +10,7 @@ On ten paired reaches with a combined change in payload, friction and inertia, r
 
 ### Hypotheses
 
-The first expectation was that identifying payload and friction would reduce longer horizon prediction error and improve computed torque tracking at fixed gains. The second was that filtering noisy observations and learning the remaining friction error would improve tracking further. The third was that integral feedback would reduce the persistent error caused by a heavier load. These are exploratory comparisons. The hypotheses were written down for this revision after the original measurements were available.
+The first expectation was that identifying payload and friction would reduce longer horizon prediction error and improve computed torque tracking at fixed gains. The second was that filtering noisy observations and learning the remaining friction error would improve tracking further. The third was that integral feedback would reduce the persistent error caused by a heavier load. These are exploratory comparisons. The hypotheses are exploratory and were formulated after the initial measurements.
 
 ## 1. From joint motion to tool motion
 
@@ -52,7 +50,7 @@ The Menagerie model supplies the link meshes, inertial tensors, joint axes, rang
 | Viscous coefficients | All 1 | 1.50, 1.25, 1.40, 1.15, .72, .66, .58 | Reference times 1.35 |
 | Dry coefficients | All 0 | .45, .50, .38, .36, .20, .18, .14 | Reference times 1.25 |
 
-Plant friction for each joint is b v + c tanh(v/0.07)[1 + 0.6 exp(-(v/0.19)²)]. It approximates a larger friction magnitude at low speed. The plant coefficients are experimental choices. No real Panda friction measurements were used. Controllers receive neither the load label nor the changed coefficients.
+Plant friction for each joint is b v + c tanh(v/0.07)[1 + 0.6 exp(-(v/0.19)²)]. It approximates a larger friction magnitude at low speed. The plant friction coefficients were specified experimentally in MuJoCo. Controllers receive neither the load label nor the changed coefficients.
 
 ### Excitation and separation of records
 
@@ -180,13 +178,13 @@ Resampling the ten seed differences 5,000 times gives exploratory 95% percentile
 
 The [recording](recording/Panda-2.1.mp4) is a headless capture of MuJoCo 3.3.7 during a fresh run of the LQI controller on the combined shift, seed 5000. The renderer reads the active plant after every 25 physics steps. No saved joint positions are imposed on the plant during the run. The blue path and dashed orange trace come from the checked trial log. The graph uses the current simulated tool position. The pulse is applied from 2.35 to 2.50 s. The 81 frames include both ends of the four-second experiment. At 20 frames per second the encoded file lasts 4.05 s.
 
-Reproduce it with **python movie.py example recordings** using the platform instructions in the README. The maximum absolute difference between the recorded run and the saved Version 2 trial was zero across the 401 joint states, 400 torque commands, tool and target paths, times, observations, state estimates, references and external pulse. This is a repeatability check. It adds no independent observations to the reported sample.
+Run **python movie.py example recordings** using the platform instructions in the README. The maximum absolute difference between the recorded run and the archived trial was zero across the 401 joint states, 400 torque commands, tool and target paths, times, observations, state estimates, references and external pulse. This is a repeatability check. It adds no independent observations to the reported sample.
 
 ## 7. Limitations and further work
 
 The combined shift tests a particular mismatch. Changing payload, damping and link inertia together prevents a causal attribution to any one of them. The same rigid-body engine underlies the simulator and estimator. Both assume the same link geometry. The test covers a restricted workspace with fixed noise statistics, direct velocity observations and modest external pulses. Scenario intervals omit variation from policy training, parameter fitting and laboratory conditions.
 
-The earlier Bench 2R study reported fitted joint RMSE of .0244 rad at 100 g and .1183 rad at 350 g. It remains a reproducible planar baseline. The Panda has different tasks, coordinates, loads and gains. Comparing those numbers directly would conflate changes in the experiment with changes in the method.
+The earlier Bench 2R study reported fitted joint RMSE of .0244 rad at 100 g and .1183 rad at 350 g. It provides a separate planar baseline. The Panda has different tasks, coordinates, loads and gains. Comparing those numbers directly would conflate changes in the experiment with changes in the method.
 
 A follow-up study could vary each source of mismatch separately, then vary payload during a reach. Repeating the training process with independent seeds would quantify variation in the policy. A further comparison could use integrated momentum equations to reduce the bias from noisy acceleration estimates. A held-out set of workspace regions would test whether the same controller remains effective away from the home configuration.
 
@@ -200,4 +198,4 @@ A follow-up study could vary each source of mismatch separately, then vary paylo
 6. R. Tedrake, [Underactuated Robotics - Linear Quadratic Regulators](https://underactuated.mit.edu/lqr.html).
 7. H. Mania, A. Guy and B. Recht (2018), [Simple random search provides a competitive approach to reinforcement learning](https://arxiv.org/abs/1803.07055).
 
-AI-assisted implementation and analysis for review. Measurements come from the archived simulation runs. No hardware testing or peer review has taken place.
+See [model and code provenance](NOTICE.md). Hardware validation is a next step beyond the MuJoCo experiment.

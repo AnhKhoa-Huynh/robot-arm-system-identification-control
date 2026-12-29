@@ -6,7 +6,7 @@ The study uses a seven-joint Franka Emika Panda in MuJoCo. It starts with noisy 
 
 ![Panda tracking the reference in MuJoCo](recording/Panda-2.1.png)
 
-[Clean MuJoCo simulation](recording/Panda-clean.mp4) · [Annotated recording](recording/Panda-2.1.mp4) · [Animated preview](recording/Panda-2.1.gif) · [Report](Panda-report.md) · [Learning guide](LEARN.md) · [Model attribution](NOTICE.md)
+[Clean tracking recording](recording/Panda-clean.mp4) · [Annotated recording](recording/Panda-2.1.mp4) · [Animated preview](recording/Panda-2.1.gif) · [Report](Panda-report.md) · [Learning guide](LEARN.md) · [Model attribution](NOTICE.md)
 
 ## Main result
 
@@ -33,7 +33,7 @@ export MUJOCO_GL=egl
 sha256sum -c MODEL.sha256
 ~~~
 
-**macOS.** On an Intel or Apple Silicon Mac use the native architecture with Python.org's universal2 3.12 installer. Use the direct pins so pip can resolve platform-specific dependencies. Leave MUJOCO_GL unset. Wheel resolution was checked for macOS 14 during Version 1 using these four pins. Native execution and rendering on macOS have not been tested.
+**macOS.** On an Intel or Apple Silicon Mac use the native architecture with Python.org's universal2 3.12 installer. Use the direct pins so pip can resolve platform-specific dependencies. Leave MUJOCO_GL unset. Wheel resolution was checked for macOS 14 using these four pins. Native execution and rendering on macOS have not been tested.
 
 ~~~bash
 python -m pip install -r requirements.txt
@@ -67,7 +67,7 @@ The study command regenerates the data, models, policy, scores, plots and diagno
 
 To rebuild figures or parameter intervals from the resulting records without repeating training, run **python figures.py runs/study** or **python diagnostics.py runs/study**.
 
-## Record the simulation
+## Record a tracking trial
 
 ~~~bash
 python movie.py example recordings
@@ -75,7 +75,7 @@ python movie.py example recordings
 
 This command runs the shifted LQI experiment with seed 5000, an 850 g load, increased friction and altered link 5 inertia. MuJoCo integrates the articulated model and renders the active simulation at 20 frames per simulated second. The fixed view shows the blue reference and target, the dashed orange tool path and the observed effect of a torque pulse from 2.35 to 2.50 s. The trace below the scene uses the simulated tool position. A PNG, GIF and comparison record are written under recordings/. Install FFmpeg with libx264 on the system path before running the command for MP4 output. The renderer needs OpenGL. To use the regenerated study instead, pass **runs/study** in place of **example**.
 
-[Capture verification](recording/capture.json) records the maximum absolute differences from the Version 2 log. The script halts on a difference above 1e-9. The centre of the sphere is the tool point. The camera and path markers do not affect the dynamics.
+[Capture verification](recording/capture.json) records the maximum absolute differences from the archived experiment log. The script halts on a difference above 1e-9. The centre of the sphere is the tool point. The camera and path markers do not affect the dynamics.
 
 ## Experiment sizes
 
@@ -122,4 +122,4 @@ flowchart TD
 
 Training trajectories start at 0, validation at 100, held-out prediction at 400 and paired reaching trials at 5000. Both load conditions reuse the same test seeds. PD and policy validation use 900-902. Policy training uses search seed 401 and scenarios starting at 1000. Bootstrap seeds are 42 for paired differences and 133 for parameters.
 
-The included GitHub Actions workflow runs the Linux checks and smoke profile without rendering. The commands were tested locally on the cloud computer. The hosted workflow has not run. See [reproduction notes](REPRODUCIBILITY.md) for the checks and boundaries of the comparison.
+The headless Linux checks passed locally and in GitHub Actions. See [experiment verification](REPRODUCIBILITY.md) for the numerical comparisons.

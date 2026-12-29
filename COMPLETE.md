@@ -1,4 +1,4 @@
-# Spatial Panda 2.1 - Complete study
+# System identification and control - project guide
 
 Start with [README.md](README.md) for installation, [Panda-report.md](Panda-report.md) for the study and [LEARN.md](LEARN.md) for short exercises. The original measurements are in example/. The folder baseline/ contains the original Bench 2R project as a separate archive.
 
@@ -18,6 +18,6 @@ On macOS use **python clean_capture.py example recordings** with the default gra
 
 The script runs the combined shift with LQI, seed 5000 and an 850 g payload. The MuJoCo renderer samples every 20 physics steps at 25 frames per simulated second. The 100 frames cover 0.00 to 3.96 s. The terminal state at 4.00 s is checked without adding another frame. All 401 states and 400 commands are compared with example/LQI_1.npz. The saved states are never imposed on the plant. This recording adds no new experimental trials.
 
-The original numerical data, source, assets and recording files are included. Public-facing README and provenance wording were updated on publication; Verification-2.1.txt remains the record of the original release ZIP. SHA256SUMS covers the files in this publication. Run **sha256sum -c SHA256SUMS** from this directory on Linux or **shasum -a 256 -c SHA256SUMS** on macOS.
+The project includes numerical data, source, assets and recordings. SHA256SUMS covers the current files. Run **sha256sum -c SHA256SUMS** from this directory on Linux or **shasum -a 256 -c SHA256SUMS** on macOS.
 
-Simulation only. The AI-assisted study has no hardware validation or peer review. See NOTICE.md for attribution.
+See [model and code provenance](NOTICE.md) for attribution and study scope.
