@@ -8,8 +8,6 @@ The study uses a seven-joint Franka Emika Panda in MuJoCo. It starts with noisy 
 
 [Clean MuJoCo simulation](recording/Panda-clean.mp4) · [Annotated recording](recording/Panda-2.1.mp4) · [Animated preview](recording/Panda-2.1.gif) · [Report](Panda-report.md) · [Learning guide](LEARN.md) · [Model attribution](NOTICE.md)
 
-**Simulation only.** This AI-assisted study has not been tested on hardware or peer reviewed. Version 2.1 retains the measurements from Version 2 and adds a live MuJoCo recording and reproducibility checks. The planar Bench 2R study is a separate project.
-
 ## Main result
 
 With a heavier payload and changes to friction and link inertia, the mean tool tracking error fell from 15.37 mm to 9.79 mm when the fitted model replaced the prior model. Integral feedback reduced the error to 4.22 mm. Tuned PD with gravity compensation achieved 5.23 mm. The learned friction residual made little difference to tracking. All figures are root mean square errors averaged over ten paired trajectories.
