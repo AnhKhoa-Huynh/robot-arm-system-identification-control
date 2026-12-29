@@ -1,0 +1,13 @@
+.venv/
+.mpl/
+__pycache__/
+.ruff_cache/
+runs/
+*.log
+.DS_Store
+.env
+.env.*
+*.py[cod]
+.coverage
+.pytest_cache/
+recordings/

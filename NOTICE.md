@@ -1,0 +1,7 @@
+# Model and code provenance
+
+The unmodified panda/panda.xml, referenced meshes, README.md and LICENSE are from Google DeepMind's [MuJoCo Menagerie, Franka Emika Panda](https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda), retrieved from main. The upstream README describes the Franka ROS URDF origin. Its links to optional images, changelog and other models refer to the upstream repository. The included model is distributed under [Apache License 2.0](panda/LICENSE). MODEL.sha256 fixes the exact files used here. No runtime download is required.
+
+Adaptation in robot.py changes the compiled model in memory. It fixes the fingers, removes their coupling and position servos, adds torque actuators, removes native damping in favour of explicit joint friction, disables contact, adds a tool site and optional payload, and changes one link in the combined shift. A visual variant adds lighting and a floor. The numerical variant omits meshes with explicit inertias retained. The movie and still are MuJoCo renders of the adapted Menagerie model.
+
+This is an AI-assisted simulation study published for reproducibility and review. The analysis and project code were generated and executed with Codex using the included simulator. No independent replication, peer review, hardware validation, institutional endorsement or personal authorship claim is implied. The model licence applies to upstream materials. No separate open-source licence has been chosen for the new project code. The upstream model retains its own Apache-2.0 licence.

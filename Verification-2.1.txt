@@ -1,0 +1,20 @@
+panda/assets/link7_7.obj: OK
+Python 3.12.16
+No broken requirements found.
+test_fit_without_truth (test_spatial.Study.test_fit_without_truth) ... ok
+test_invalid (test_spatial.Study.test_invalid) ... ok
+test_jacobian (test_spatial.Study.test_jacobian) ... ok
+test_mesh_parity (test_spatial.Study.test_mesh_parity) ... ok
+test_payload_affine (test_spatial.Study.test_payload_affine) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.609s
+
+OK
+Design rank 15 of 15. Estimated payload 0.3949 kg.
+Experiment seconds 10.886146376999932
+Completed smoke. 16 controller trials saved in runs/smoke.
+smoke verified. 16 controller trials and 18 prediction scores.
+3f900e9ce28e7b72cb2217999bf0a639dcc9d74101fe59bf8fe287deebe2e5b2  ../../Spatial-Panda-v2.1.zip
+3959a87d094823f3dd0dad4e3e3296073b77afd3e507242fe79572474d1fc20b  ../../Spatial-Panda-v2.zip
+c6f67fbb9f395dc384ccf44c0eac7783bbcfca3badddeb3b203f28e52d661d14  ../../armstudy.zip

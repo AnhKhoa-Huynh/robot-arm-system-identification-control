@@ -1,0 +1,19 @@
+{
+  "engine": "3.3.7",
+  "seed": 5000,
+  "method": "LQI",
+  "condition": "shift",
+  "frames": 81,
+  "fps": 20,
+  "max_abs_difference": {
+    "t": 0.0,
+    "x": 0.0,
+    "ref": 0.0,
+    "xyz": 0.0,
+    "target": 0.0,
+    "u": 0.0,
+    "observed": 0.0,
+    "estimate": 0.0,
+    "pulse": 0.0
+  }
+}
